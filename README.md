@@ -107,6 +107,7 @@ Destination Port: 53
 Packet Length   : 112 bytes
 Has Payload     : True
 Payload Size    : 50 bytes
+Payload Type    : DNS
 =============================================
 ```
 
