@@ -19,7 +19,7 @@ It uses Scapy to capture packets and inspect selected network and transport-laye
 - **Protocol Identification:** Identify TCP and UDP packets.
 - **Port Extraction:** Display source and destination ports for TCP and UDP traffic.
 - **Packet Length:** Show the total size of each captured packet in bytes.
-- **Payload Analysis:** Detect payload presence and calculate its size in bytes.
+- **Payload Analysis:** Detect payload presence, calculate its size, and identify its Scapy layer type.
 - **Structured Output:** Display packet information in a readable terminal format.
 - **Basic Error Handling:** Handle capture errors and cases where no packets are captured.
 
@@ -53,8 +53,8 @@ NetworkSniffer/
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd NetworkSniffer
+git clone https://github.com/Kerolos-Naguib/Network-Sniffer-Training.git
+cd Network-Sniffer-Training
 ```
 
 ### 2. Create a Virtual Environment

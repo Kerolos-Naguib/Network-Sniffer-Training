@@ -1,4 +1,3 @@
-
 from scapy.all import IP, IPv6, TCP, UDP
 
 
@@ -11,7 +10,8 @@ def analyze_packet(packet):
         "dst_port": None,
         "packet_length": len(packet),
         "has_payload": False,
-        "payload_size": 0
+        "payload_size": 0,
+        "payload_type": None
     }
 
     # Extract IP addresses
@@ -43,5 +43,8 @@ def analyze_packet(packet):
     if payload is not None:
         packet_info["payload_size"] = len(payload)
         packet_info["has_payload"] = packet_info["payload_size"] > 0
+
+        if packet_info["has_payload"]:
+            packet_info["payload_type"] = payload.__class__.__name__
 
     return packet_info

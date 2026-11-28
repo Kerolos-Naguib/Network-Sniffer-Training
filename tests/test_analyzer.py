@@ -1,8 +1,10 @@
 
 import sys
-import os
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../src"))
+# Add src directory to Python path
+SRC_DIR = Path(__file__).resolve().parent.parent / "src"
+sys.path.insert(0, str(SRC_DIR))
 
 from scapy.all import IP, IPv6, TCP, UDP, Raw
 from analyzer import analyze_packet
@@ -24,6 +26,7 @@ def test_tcp_packet():
     assert result["dst_port"] == 443
     assert result["has_payload"] is False
     assert result["payload_size"] == 0
+    assert result["payload_type"] is None
 
 
 # UDP Test
@@ -42,6 +45,7 @@ def test_udp_packet():
     assert result["dst_port"] == 53
     assert result["has_payload"] is False
     assert result["payload_size"] == 0
+    assert result["payload_type"] is None
 
 
 # IPv6 Test
@@ -73,6 +77,7 @@ def test_other_packet():
     assert result["dst_port"] is None
     assert result["has_payload"] is False
     assert result["payload_size"] == 0
+    assert result["payload_type"] is None
 
 
 # TCP Payload Test
@@ -88,6 +93,7 @@ def test_tcp_payload():
 
     assert result["has_payload"] is True
     assert result["payload_size"] == len(payload_data)
+    assert result["payload_type"] == "Raw"
 
 
 # UDP Payload Test
@@ -103,6 +109,7 @@ def test_udp_payload():
 
     assert result["has_payload"] is True
     assert result["payload_size"] == len(payload_data)
+    assert result["payload_type"] == "Raw"
 
 
 # Run Tests
